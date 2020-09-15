@@ -1,43 +1,50 @@
 # On cross-compiler
 
-`mkdir -p ~/OpenWRT`
-`cd ~/OpenWRT`
+    mkdir -p ~/OpenWRT
+    cd ~/OpenWRT
 
-* Download the SDK of OpenWRT
-# the file is here : https://downloads.openwrt.org/releases/19.07.3/targets/x86/64/
-`wget https://downloads.openwrt.org/releases/19.07.3/targets/x86/64/openwrt-sdk-19.07.3-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz`
+## Download the SDK of OpenWRT
+
+* The file is here : https://downloads.openwrt.org/releases/19.07.3/targets/x86/64/
+
+    `wget https://downloads.openwrt.org/releases/19.07.3/targets/x86/64/openwrt-sdk-19.07.3-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz`
 
 * Uncompress and rename it
-`tar xvf openwrt-sdk-19.07.3-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz`
-`mv openwrt-sdk-19.07.3-x86-64_gcc-7.5.0_musl.Linux-x86_64 SDK`
 
-# Download the code of libnl
+    `tar xvf openwrt-sdk-19.07.3-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz`
+
+    `mv openwrt-sdk-19.07.3-x86-64_gcc-7.5.0_musl.Linux-x86_64 SDK`
+
+## Download the code of libnl
 
 * the file is here : 
   * https://tracker.debian.org/pkg/libnl3
   * https://snapshot.debian.org/package/libnl3
 
-`wget https://snapshot.debian.org/archive/debian/20180517T101225Z/pool/main/libn/libnl3/libnl3_3.4.0.orig.tar.gz`
+    `wget https://snapshot.debian.org/archive/debian/20180517T101225Z/pool/main/libn/libnl3/libnl3_3.4.0.orig.tar.gz`
 
 * Uncompress and rename it
 
-`tar xvf libnl3_3.4.0.orig.tar.gz`
+    `tar xvf libnl3_3.4.0.orig.tar.gz`
 
-`mv libnl-3.4.0 libnl`
+    `mv libnl-3.4.0 libnl`
 
-# Compilation of libnl for OpenWRT
-`cd libnl`
+## Compilation of libnl for OpenWRT
+
+    cd libnl
 
 * Update PATH
 
-`PATH=$PATH:"~/OpenWRT/SDK/staging_dir/toolchain-x86_64_gcc-7.5.0_musl/x86_64-openwrt-linux-musl/bin"`
+    `PATH=$PATH:"~/OpenWRT/SDK/staging_dir/toolchain-x86_64_gcc-7.5.0_musl/x86_64-openwrt-linux-musl/bin"`
 
-`export PATH`
+    `export PATH`
 
-`STAGING_DIR="~/OpenWRT/SDK/staging_dir/toolchain-x86_64_gcc-7.5.0_musl/x86_64-openwrt-linux-musl/"`
+    `STAGING_DIR="~/OpenWRT/SDK/staging_dir/toolchain-x86_64_gcc-7.5.0_musl/x86_64-openwrt-linux-musl/"`
 
-`export STAGING_DIR`
+    `export STAGING_DIR`
 
 * Build
-`./configure --build=x86_64-unknown-linux-gnu  --host=x86_64-openwrt-linux-musl LDFLAGS="-static"`
-`make`
+
+    `./configure --build=x86_64-unknown-linux-gnu  --host=x86_64-openwrt-linux-musl LDFLAGS="-static"`
+
+    `make`
