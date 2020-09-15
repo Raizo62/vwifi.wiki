@@ -63,7 +63,7 @@
 
     `ar -rc /usr/lib/libpthread.a`
 
-## To compile
+## To use
 
   * Package necessary to use : mac80211-hwsim
 
