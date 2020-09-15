@@ -17,7 +17,7 @@
 
 ## Download the code of libnl
 
-* the file is here : 
+* The file is here : 
   * https://tracker.debian.org/pkg/libnl3
   * https://snapshot.debian.org/package/libnl3
 
@@ -48,3 +48,28 @@
     `./configure --build=x86_64-unknown-linux-gnu  --host=x86_64-openwrt-linux-musl LDFLAGS="-static"`
 
     `make`
+
+# On OpenWRT
+
+## To compile
+
+  * Packages necessary to compile vwifi
+
+    `opkg update`
+
+    `opkg install gcc make`
+
+  * For libpthread
+
+    `ar -rc /usr/lib/libpthread.a`
+
+## To compile
+
+  * Package necessary to use : mac80211-hwsim
+
+    `opkg install kmod-mac80211-hwsim`
+
+  * Package necessary if vwifi compiled on other OpenWRT
+
+    `opkg install libstdcpp6`
+
