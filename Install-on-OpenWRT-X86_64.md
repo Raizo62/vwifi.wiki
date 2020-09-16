@@ -5,7 +5,9 @@
 
 ## Download the SDK of OpenWRT
 
-* The file is here : https://downloads.openwrt.org/releases/19.07.3/targets/x86/64/
+* The file is here : 
+  * https://downloads.openwrt.org/releases/
+  * https://downloads.openwrt.org/releases/19.07.3/targets/x86/64/
 
     `wget https://downloads.openwrt.org/releases/19.07.3/targets/x86/64/openwrt-sdk-19.07.3-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz`
 
