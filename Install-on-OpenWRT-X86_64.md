@@ -19,7 +19,7 @@
 
 * The file is here : 
   * https://tracker.debian.org/pkg/libnl3
-  * https://snapshot.debian.org/package/libnl3
+  * https://snapshot.debian.org/package/libnl3/
 
     `wget https://snapshot.debian.org/archive/debian/20180517T101225Z/pool/main/libn/libnl3/libnl3_3.4.0.orig.tar.gz`
 
