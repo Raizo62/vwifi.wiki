@@ -13,7 +13,7 @@
     
     `wget https://downloads.openwrt.org/releases/19.07.3/targets/x86/64/openwrt-sdk-19.07.3-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz`
 
-* Uncompress and rename it
+* Uncompress and rename it to **~/OpenWRT/SDK**
 
     `tar xvf openwrt-sdk-19.07.3-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz`
 
@@ -29,7 +29,7 @@
 
     `wget https://snapshot.debian.org/archive/debian/20180517T101225Z/pool/main/libn/libnl3/libnl3_3.4.0.orig.tar.gz`
 
-* Uncompress and rename it
+* Uncompress and rename it to **~/OpenWRT/libnlsrc**
 
     `tar xvf libnl3_3.4.0.orig.tar.gz`
 
@@ -37,7 +37,7 @@
 
 ## Compilation of libnl for OpenWRT
 
-    cd libnlsrc
+    cd ~/OpenWRT/libnlsrc
 
 * Update PATH
 
@@ -55,19 +55,25 @@
 
     `make`
 
-* Keep necessary files
+* Save necessary files in **~/OpenWRT/libnl**
 
-    `mkdir -p ~/OpenWRT/libnl/`
+    `mkdir -p ~/OpenWRT/libnl`
 
     `cp -R ~/OpenWRT/libnlsrc/include ~/OpenWRT/libnl`
 
-    `cp -R ~/OpenWRT/libnlsrc/lib/.libs ~/OpenWRT/libnl/lib`
+    `cp -R ~/OpenWRT/libnlsrc/lib/.libs ~/OpenWRT/libnl/libs`
 
 # On OpenWRT
 
-## To compile
+## Necessary files
 
-  * Packages necessary to compile vwifi
+  * Get the folder **~/OpenWRT/libnl** from the cross-compiler and save it in **/root/libnl**
+
+  * Get the sources of vwifi (branch openwrt) and save it in **/root/vwifi**
+
+## Necessary to compile
+
+  * Packages required to compile vwifi
 
     `opkg update`
 
@@ -77,13 +83,22 @@
 
     `ar -rc /usr/lib/libpthread.a`
 
+## To compile
+
+  * Edit the file "Makefile" to modify the values of : 
+    * NETLINK_FLAGS = -I/root/libnl/include
+    * NETLINK_LIBS = -L/root/libnl/libs -lnl-genl-3 -lnl-3
+
+  * `make`
+
 ## To use
 
-  * Package necessary to use : mac80211-hwsim
+  * Package required to use : mac80211-hwsim
 
     `opkg install kmod-mac80211-hwsim`
 
-  * Package necessary if vwifi compiled on other OpenWRT
+  * Package required if vwifi has been compiled on other OpenWRT
 
     `opkg install libstdcpp6`
 
+  * `vwifi-guest 192.168.1.67`  with 192.168.1.67 the IP of vwifi-server
