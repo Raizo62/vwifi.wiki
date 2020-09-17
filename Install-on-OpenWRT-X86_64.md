@@ -72,42 +72,42 @@
 
 ## Necessary files
 
-  * Get the folder **~/OpenWRT/libnl** from the cross-compiler and save it in **/root/libnl**
+* Get the folder **~/OpenWRT/libnl** from the cross-compiler and save it in **/root/libnl**
 
-  * Get the sources of vwifi (branch openwrt) and save it in **/root/vwifi**
+* Get the sources of vwifi (branch openwrt) and save it in **/root/vwifi**
 
 ## Necessary to compile
 
-  * Packages required to compile vwifi
+* Packages required to compile vwifi
 
     `opkg update`
 
     `opkg install gcc make`
 
-  * For libpthread
+* For libpthread
 
     `ar -rc /usr/lib/libpthread.a`
 
 ## To compile
 
-  * Go to the folder of vwifi : **/root/vwifi**
+* Go to the folder of vwifi : **/root/vwifi**
 
     `cd /root/vwifi`
 
-  * Edit the file "Makefile" to modify the values of : 
-    * NETLINK_FLAGS = -I/root/libnl/include
-    * NETLINK_LIBS = -L/root/libnl/libs -lnl-genl-3 -lnl-3
+* Edit the file "Makefile" to modify the values of : 
+  * NETLINK_FLAGS = -I/root/libnl/include
+  * NETLINK_LIBS = -L/root/libnl/libs -lnl-genl-3 -lnl-3
 
-  * `make`
+* `make`
 
 ## To use
 
-  * Package required to use : mac80211-hwsim
+* Package required to use : mac80211-hwsim
 
     `opkg install kmod-mac80211-hwsim`
 
-  * Package required if vwifi has been compiled on other OpenWRT
+* Package required if vwifi has been compiled on other OpenWRT
 
     `opkg install libstdcpp6`
 
-  * `vwifi-guest 192.168.1.67`  with 192.168.1.67 the IP of vwifi-server
+* `vwifi-guest 192.168.1.67`  with 192.168.1.67 the IP of vwifi-server
