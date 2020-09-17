@@ -1,7 +1,10 @@
 # On cross-compiler
 
-    mkdir -p ~/OpenWRT
-    cd ~/OpenWRT
+* Create the working folder **~/OpenWRT** 
+
+    `mkdir -p ~/OpenWRT`
+
+    `cd ~/OpenWRT`
 
 ## Download the SDK of OpenWRT
 
@@ -37,7 +40,9 @@
 
 ## Compilation of libnl for OpenWRT
 
-    cd ~/OpenWRT/libnlsrc
+* Go to the folder **~/OpenWRT/libnlsrc**
+
+    `cd ~/OpenWRT/libnlsrc`
 
 * Update PATH
 
@@ -84,6 +89,10 @@
     `ar -rc /usr/lib/libpthread.a`
 
 ## To compile
+
+  * Go to the folder of vwifi : **/root/vwifi**
+
+    `cd /root/vwifi`
 
   * Edit the file "Makefile" to modify the values of : 
     * NETLINK_FLAGS = -I/root/libnl/include
