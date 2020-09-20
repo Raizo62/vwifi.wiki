@@ -113,3 +113,11 @@
     `opkg install libstdcpp6`
 
 * `vwifi-guest 192.168.1.67`  with 192.168.1.67 the IP of vwifi-server
+
+# To test Wifi from OpenWRT
+
+* Don't forget to install "wpa-supplicant" or "hostapd"
+
+    `opkg install hostapd`
+    
+    `opkg install wpa-supplicant`
