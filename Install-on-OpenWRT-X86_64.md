@@ -114,6 +114,41 @@
 
 * `vwifi-guest 192.168.1.67`  with 192.168.1.67 the IP of vwifi-server
 
+## To start like a service
+
+* Copy vwifi-guest into /usr/sbin
+
+    `cp vwifi-guest /usr/sbin/`
+
+* Create the service file : /etc/init.d/vwifi-guest
+
+      #!/bin/sh /etc/rc.common
+
+      START=10
+      STOP=15
+
+      start() {        
+              echo start vwifi-guest
+              vwifi-guest 192.168.1.67 &> /dev/null &
+      }                 
+
+      stop() {          
+              echo stop vwifi-guest
+              kill -9 $(pgrep vwifi-guest) 
+      }
+
+* Make /etc/init.d/vwifi-guest executable
+
+    `chmod +x /etc/init.d/vwifi-guest`
+
+* Configure to run the service when OpenWRT boots
+
+    `/etc/init.d/vwifi-guest enable`
+
+* Run the service
+
+    `/etc/init.d/vwifi-guest start`
+
 # To test Wifi from OpenWRT
 
 * Don't forget to install "wpa-supplicant" or "hostapd"
