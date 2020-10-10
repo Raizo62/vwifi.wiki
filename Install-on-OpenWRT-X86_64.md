@@ -143,11 +143,11 @@
 
 * Configure to run the service when OpenWRT boots
 
-    `/etc/init.d/vwifi-guest enable`
+    `service vwifi-guest enable`
 
 * Run the service
 
-    `/etc/init.d/vwifi-guest start`
+    `service vwifi-guest start`
 
 # To test Wifi from OpenWRT
 
