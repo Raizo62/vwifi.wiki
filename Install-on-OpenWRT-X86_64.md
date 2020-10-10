@@ -151,7 +151,7 @@
 
 # To test Wifi from OpenWRT
 
-* Don't forget to install "wpa-supplicant" or "hostapd"
+* Don't forget to install "wpa-supplicant" and "hostapd"
 
     `opkg install hostapd`
     
