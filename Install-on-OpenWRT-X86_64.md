@@ -137,6 +137,8 @@
               kill -9 $(pgrep vwifi-guest) 
       }
 
+  * Modify 192.168.1.67 with the IP of vwifi-server
+
 * Make /etc/init.d/vwifi-guest executable
 
     `chmod +x /etc/init.d/vwifi-guest`
