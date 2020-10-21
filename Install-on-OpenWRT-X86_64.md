@@ -1,4 +1,6 @@
-# On cross-compiler
+# Build libnl for OpenWRT
+
+## On cross-compiler
 
 * Create the working folder **~/OpenWRT** 
 
@@ -6,7 +8,7 @@
 
     `cd ~/OpenWRT`
 
-## Download the SDK of OpenWRT
+### Download the SDK of OpenWRT
 
 * The file is here : 
   * [https://downloads.openwrt.org/releases/](https://downloads.openwrt.org/releases/)
@@ -23,7 +25,7 @@
 
     `mv openwrt-sdk-19.07.3-x86-64_gcc-7.5.0_musl.Linux-x86_64 SDK`
 
-## Download the code of libnl
+### Download the code of libnl
 
 * The file is here : 
   * [https://tracker.debian.org/pkg/libnl3](https://tracker.debian.org/pkg/libnl3)
@@ -40,7 +42,7 @@
 
     `mv libnl-3.4.0 libnlsrc`
 
-## Compilation of libnl for OpenWRT
+### Compilation of libnl for OpenWRT
 
 * Go to the folder **~/OpenWRT/libnlsrc**
 
@@ -70,15 +72,17 @@
 
     `cp -R ~/OpenWRT/libnlsrc/lib/.libs ~/OpenWRT/libnl/libs`
 
-# On OpenWRT
+# Build vwifi for OpenWRT
 
-## Necessary files
+## On OpenWRT
+
+### Necessary files
 
 * Get the folder **~/OpenWRT/libnl** from the cross-compiler and save it in **/root/libnl**
 
 * Get the sources of vwifi (branch openwrt) and save it in **/root/vwifi**
 
-## Necessary to compile
+### Necessary to compile
 
 * Packages required to compile vwifi
 
@@ -90,7 +94,7 @@
 
     `ar -rc /usr/lib/libpthread.a`
 
-## To compile
+### To compile
 
 * Go to the folder of vwifi : **/root/vwifi**
 
@@ -102,7 +106,9 @@
 
 * `make`
 
-## To use
+## To use vwifi on OpenWRT
+
+### To run with command line
 
 * Package required to use : mac80211-hwsim
 
@@ -114,7 +120,7 @@
 
 * `vwifi-guest 192.168.1.67`  with 192.168.1.67 the IP of vwifi-server
 
-## To start like a service
+### To run like a service
 
 * Copy vwifi-guest into /usr/sbin
 
