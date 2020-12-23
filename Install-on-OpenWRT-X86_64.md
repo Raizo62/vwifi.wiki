@@ -2,6 +2,10 @@
 
 ## On cross-compiler
 
+* Install necessary packages for libnl
+
+    `sudo apt install bison flex`
+
 * Create the working folder **~/OpenWRT** 
 
     `mkdir -p ~/OpenWRT`
@@ -12,12 +16,12 @@
 
 * The file is here : 
   * [https://downloads.openwrt.org/releases/](https://downloads.openwrt.org/releases/)
-  * [https://downloads.openwrt.org/releases/19.07.3/targets/x86/64/](https://downloads.openwrt.org/releases/19.07.3/targets/x86/64/)
-  * [https://downloads.openwrt.org/releases/19.07.3/targets/x86/64/openwrt-sdk-19.07.3-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz](https://downloads.openwrt.org/releases/19.07.3/targets/x86/64/openwrt-sdk-19.07.3-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz)
+  * [https://downloads.openwrt.org/releases/19.07.5/targets/x86/64/](https://downloads.openwrt.org/releases/19.07.5/targets/x86/64/)
+  * [https://downloads.openwrt.org/releases/19.07.5/targets/x86/64/openwrt-sdk-19.07.5-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz](https://downloads.openwrt.org/releases/19.07.5/targets/x86/64/openwrt-sdk-19.07.5-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz)
 
 * Download it
     
-    `wget https://downloads.openwrt.org/releases/19.07.3/targets/x86/64/openwrt-sdk-19.07.3-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz`
+    `wget https://downloads.openwrt.org/releases/19.07.5/targets/x86/64/openwrt-sdk-19.07.5-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz`
 
 * Uncompress and rename it to **~/OpenWRT/SDK**
 
@@ -27,20 +31,17 @@
 
 ### Download the code of libnl
 
-* The file is here : 
-  * [https://tracker.debian.org/pkg/libnl3](https://tracker.debian.org/pkg/libnl3)
-  * [https://snapshot.debian.org/package/libnl3/](https://snapshot.debian.org/package/libnl3/)
-  * [https://snapshot.debian.org/archive/debian/20180517T101225Z/pool/main/libn/libnl3/libnl3_3.4.0.orig.tar.gz](https://snapshot.debian.org/archive/debian/20180517T101225Z/pool/main/libn/libnl3/libnl3_3.4.0.orig.tar.gz)
+* The file is here : [https://github.com/thom311/libnl](https://github.com/thom311/libnl)
 
 * Download it
 
-    `wget https://snapshot.debian.org/archive/debian/20180517T101225Z/pool/main/libn/libnl3/libnl3_3.4.0.orig.tar.gz`
+    `wget https://github.com/thom311/libnl/releases/download/libnl3_5_0/libnl-3.5.0.tar.gz`
 
 * Uncompress and rename it to **~/OpenWRT/libnlsrc**
 
-    `tar xvf libnl3_3.4.0.orig.tar.gz`
+    `tar xvf libnl-3.5.0.tar.gz`
 
-    `mv libnl-3.4.0 libnlsrc`
+    `mv libnl-3.5.0 libnlsrc`
 
 ### Compilation of libnl for OpenWRT
 
@@ -80,7 +81,7 @@
 
 * Get the folder **~/OpenWRT/libnl** from the cross-compiler and save it in **/root/libnl**
 
-* Get the sources of vwifi (branch openwrt) and save it in **/root/vwifi**
+* Get the sources of vwifi and save it in **/root/vwifi**
 
 ### Necessary to compile
 
