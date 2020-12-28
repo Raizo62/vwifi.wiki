@@ -25,9 +25,9 @@
 
 * Uncompress and rename it to **~/OpenWRT/SDK**
 
-    `tar xvf openwrt-sdk-19.07.3-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz`
+    `tar xvf openwrt-sdk-19.07.5-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz`
 
-    `mv openwrt-sdk-19.07.3-x86-64_gcc-7.5.0_musl.Linux-x86_64 SDK`
+    `mv openwrt-sdk-19.07.5-x86-64_gcc-7.5.0_musl.Linux-x86_64 SDK`
 
 ### Download the code of libnl
 
