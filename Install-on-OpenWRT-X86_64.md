@@ -71,7 +71,7 @@
 
 ### Necessary files
 
-* Get the folder **~/OpenWRT/libnl** from the cross-compiler and save it in **/root/libnl**
+* Get the folder **~/OpenWRT/libnl** from the cross-compiler and save it in **/root/libnl** of OpenWRT
 
 * Get the sources of vwifi and save it in **/root/vwifi**
 
