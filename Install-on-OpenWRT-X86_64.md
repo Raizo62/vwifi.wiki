@@ -119,7 +119,7 @@
 
     `opkg install libstdcpp6`
 
-* `vwifi-guest 192.168.1.67`  with 192.168.1.67 the IP of vwifi-server
+* `vwifi-guest 192.168.1.147`  with 192.168.1.147 the IP of vwifi-server
 
 ### To run like a service
 
@@ -136,7 +136,7 @@
 
       start() {        
               echo start vwifi-guest
-              vwifi-guest 192.168.1.67 &> /dev/null &
+              vwifi-guest 192.168.1.147 &> /dev/null &
       }                 
 
       stop() {          
@@ -144,7 +144,7 @@
               kill -9 $(pgrep vwifi-guest) 
       }
 
-  * Modify 192.168.1.67 with the IP of vwifi-server
+  * Modify 192.168.1.147 with the IP of vwifi-server
 
 * Make /etc/init.d/vwifi-guest executable
 
