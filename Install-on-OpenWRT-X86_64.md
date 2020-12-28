@@ -4,13 +4,12 @@
 
 * Install necessary packages for libnl
 
-    `sudo apt install bison flex`
+      sudo apt install bison flex
 
 * Create the working folder **~/OpenWRT** 
 
-    `mkdir -p ~/OpenWRT`
-
-    `cd ~/OpenWRT`
+      mkdir -p ~/OpenWRT
+      cd ~/OpenWRT
 
 ### Download the SDK of OpenWRT
 
@@ -21,13 +20,12 @@
 
 * Download it
     
-    `wget https://downloads.openwrt.org/releases/19.07.5/targets/x86/64/openwrt-sdk-19.07.5-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz`
+      wget https://downloads.openwrt.org/releases/19.07.5/targets/x86/64/openwrt-sdk-19.07.5-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz
 
 * Uncompress and rename it to **~/OpenWRT/SDK**
 
-    `tar xvf openwrt-sdk-19.07.5-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz`
-
-    `mv openwrt-sdk-19.07.5-x86-64_gcc-7.5.0_musl.Linux-x86_64 SDK`
+      tar xvf openwrt-sdk-19.07.5-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz
+      mv openwrt-sdk-19.07.5-x86-64_gcc-7.5.0_musl.Linux-x86_64 SDK
 
 ### Download the code of libnl
 
@@ -35,43 +33,37 @@
 
 * Download it
 
-    `wget https://github.com/thom311/libnl/releases/download/libnl3_5_0/libnl-3.5.0.tar.gz`
+      wget https://github.com/thom311/libnl/releases/download/libnl3_5_0/libnl-3.5.0.tar.gz
 
 * Uncompress and rename it to **~/OpenWRT/libnlsrc**
 
-    `tar xvf libnl-3.5.0.tar.gz`
-
-    `mv libnl-3.5.0 libnlsrc`
+      tar xvf libnl-3.5.0.tar.gz
+      mv libnl-3.5.0 libnlsrc
 
 ### Compilation of libnl for OpenWRT
 
 * Go to the folder **~/OpenWRT/libnlsrc**
 
-    `cd ~/OpenWRT/libnlsrc`
+      cd ~/OpenWRT/libnlsrc
 
 * Update PATH
 
-    `PATH=$PATH:"~/OpenWRT/SDK/staging_dir/toolchain-x86_64_gcc-7.5.0_musl/x86_64-openwrt-linux-musl/bin"`
+      PATH=$PATH:"~/OpenWRT/SDK/staging_dir/toolchain-x86_64_gcc-7.5.0_musl/x86_64-openwrt-linux-musl/bin"
+      export PATH
 
-    `export PATH`
-
-    `STAGING_DIR="~/OpenWRT/SDK/staging_dir/toolchain-x86_64_gcc-7.5.0_musl/x86_64-openwrt-linux-musl/"`
-
-    `export STAGING_DIR`
+      STAGING_DIR="~/OpenWRT/SDK/staging_dir/toolchain-x86_64_gcc-7.5.0_musl/x86_64-openwrt-linux-musl/"
+      export STAGING_DIR
 
 * Build
 
-    `./configure --build=x86_64-unknown-linux-gnu  --host=x86_64-openwrt-linux-musl LDFLAGS="-static"`
-
-    `make`
+      ./configure --build=x86_64-unknown-linux-gnu  --host=x86_64-openwrt-linux-musl LDFLAGS="-static"
+      make
 
 * Save necessary files in **~/OpenWRT/libnl**
 
-    `mkdir -p ~/OpenWRT/libnl`
-
-    `cp -R ~/OpenWRT/libnlsrc/include ~/OpenWRT/libnl`
-
-    `cp -R ~/OpenWRT/libnlsrc/lib/.libs ~/OpenWRT/libnl/libs`
+      mkdir -p ~/OpenWRT/libnl
+      cp -R ~/OpenWRT/libnlsrc/include ~/OpenWRT/libnl
+      cp -R ~/OpenWRT/libnlsrc/lib/.libs ~/OpenWRT/libnl/libs
 
 # Build vwifi for OpenWRT
 
@@ -87,19 +79,18 @@
 
 * Packages required to compile vwifi
 
-    `opkg update`
-
-    `opkg install gcc make`
+      opkg update
+      opkg install gcc make
 
 * For libpthread
 
-    `ar -rc /usr/lib/libpthread.a`
+      ar -rc /usr/lib/libpthread.a
 
 ### To compile
 
 * Go to the folder of vwifi : **/root/vwifi**
 
-    `cd /root/vwifi`
+      cd /root/vwifi
 
 * Edit the file "Makefile" to modify the values of : 
   * NETLINK_FLAGS = -I/root/libnl/include
@@ -113,11 +104,11 @@
 
 * Package required to use : mac80211-hwsim
 
-    `opkg install kmod-mac80211-hwsim`
+      opkg install kmod-mac80211-hwsim
 
 * Package required if vwifi has been compiled on other OpenWRT
 
-    `opkg install libstdcpp6`
+      opkg install libstdcpp6
 
 * `vwifi-guest 192.168.1.147`  with 192.168.1.147 the IP of vwifi-server
 
@@ -125,7 +116,7 @@
 
 * Copy vwifi-guest into /usr/sbin
 
-    `cp vwifi-guest /usr/sbin/`
+      cp vwifi-guest /usr/sbin/
 
 * Create the service file : /etc/init.d/vwifi-guest
 
@@ -148,20 +139,20 @@
 
 * Make /etc/init.d/vwifi-guest executable
 
-    `chmod +x /etc/init.d/vwifi-guest`
+      chmod +x /etc/init.d/vwifi-guest
 
 * Configure to run the service when OpenWRT boots
 
-    `service vwifi-guest enable`
+      service vwifi-guest enable
 
 * Run the service
 
-    `service vwifi-guest start`
+      service vwifi-guest start
 
 # To test Wifi from OpenWRT
 
 * Don't forget to install "wpa-supplicant" and "hostapd"
 
-    `opkg install hostapd`
+      opkg install hostapd
     
-    `opkg install wpa-supplicant`
+      opkg install wpa-supplicant
