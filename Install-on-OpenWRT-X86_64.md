@@ -110,15 +110,15 @@
 
       opkg install libstdcpp6
 
-* `vwifi-guest 192.168.1.147`  with 192.168.1.147 the IP of vwifi-server
+* `vwifi-client 192.168.1.147`  with 192.168.1.147 the IP of vwifi-server
 
 ### To run like a service
 
-* Copy vwifi-guest into /usr/sbin
+* Copy vwifi-client into /usr/sbin
 
-      cp vwifi-guest /usr/sbin/
+      cp vwifi-client /usr/sbin/
 
-* Create the service file : /etc/init.d/vwifi-guest
+* Create the service file : /etc/init.d/vwifi-client
 
       #!/bin/sh /etc/rc.common
 
@@ -126,28 +126,28 @@
       STOP=15
 
       start() {        
-              echo start vwifi-guest
-              vwifi-guest 192.168.1.147 &> /dev/null &
+              echo start vwifi-client
+              vwifi-client 192.168.1.147 &> /dev/null &
       }                 
 
       stop() {          
-              echo stop vwifi-guest
-              kill -9 $(pgrep vwifi-guest) 
+              echo stop vwifi-client
+              kill -9 $(pgrep vwifi-client) 
       }
 
   * Modify 192.168.1.147 with the IP of vwifi-server
 
-* Make /etc/init.d/vwifi-guest executable
+* Make /etc/init.d/vwifi-client executable
 
-      chmod +x /etc/init.d/vwifi-guest
+      chmod +x /etc/init.d/vwifi-client
 
 * Configure to run the service when OpenWRT boots
 
-      service vwifi-guest enable
+      service vwifi-client enable
 
 * Run the service
 
-      service vwifi-guest start
+      service vwifi-client start
 
 # To test Wifi from OpenWRT
 
@@ -156,3 +156,4 @@
       opkg install hostapd
     
       opkg install wpa-supplicant
+
