@@ -110,7 +110,7 @@
 
       opkg install libstdcpp6
 
-* `vwifi-client 192.168.1.147`  with 192.168.1.147 the IP of vwifi-server
+* `vwifi-client 172.16.0.1`  with 172.16.0.1 the IP of vwifi-server
 
 ### To run like a service
 
@@ -127,7 +127,7 @@
 
       start() {        
               echo start vwifi-client
-              vwifi-client 192.168.1.147 &> /dev/null &
+              vwifi-client 172.16.0.1 &> /dev/null &
       }                 
 
       stop() {          
@@ -135,7 +135,7 @@
               kill -9 $(pgrep vwifi-client) 
       }
 
-  * Modify 192.168.1.147 with the IP of vwifi-server
+  * Modify 172.16.0.1 with the IP of vwifi-server
 
 * Make /etc/init.d/vwifi-client executable
 
@@ -156,4 +156,3 @@
       opkg install hostapd
     
       opkg install wpa-supplicant
-
