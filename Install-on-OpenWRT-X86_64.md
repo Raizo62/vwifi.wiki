@@ -100,7 +100,7 @@
 
 ## To use vwifi on OpenWRT
 
-### To run with command line
+### Prerequisites
 
 * Package required to use : mac80211-hwsim
 
@@ -109,6 +109,8 @@
 * Package required if vwifi has been compiled on other OpenWRT
 
       opkg install libstdcpp6
+
+### To run with command line
 
 * `vwifi-client 172.16.0.1`  with 172.16.0.1 the IP of vwifi-server
 
