@@ -75,7 +75,7 @@
 
 * Get the sources of vwifi and save it in **/root/vwifi** of OpenWRT
 
-### Necessary to compile
+### Necessary to build
 
 * Packages required to compile vwifi
 
@@ -86,7 +86,7 @@
 
       ar -rc /usr/lib/libpthread.a
 
-### To compile
+### Build
 
 * Go to the folder of vwifi : **/root/vwifi**
 
@@ -102,9 +102,9 @@
 
 * `make`
 
-## To use vwifi on OpenWRT
+# Use vwifi on OpenWRT
 
-### Prerequisites
+## Prerequisites
 
 * Package required to use : mac80211-hwsim
 
@@ -114,11 +114,11 @@
 
       opkg install libstdcpp6
 
-### To run with command line
+## Run with command line
 
 * `vwifi-client 172.16.0.1`  with 172.16.0.1 the IP of vwifi-server
 
-### To run like a service
+## Run like a service
 
 * Copy vwifi-client into /usr/sbin
 
@@ -155,7 +155,7 @@
 
       service vwifi-client start
 
-# To test Wifi from OpenWRT
+# Test Wifi from OpenWRT
 
 * Don't forget to install "wpa-supplicant" and "hostapd"
 
