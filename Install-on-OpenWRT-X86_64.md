@@ -92,7 +92,11 @@
 
       cd /root/vwifi
 
-* Edit the file "Makefile" to modify the values of : 
+* Edit the file "Makefile" to modify the values of NETLINK_FLAGS and NETLINK_LIBS
+
+      sed -i 's#^NETLINK_FLAGS.*#NETLINK_FLAGS=-I/root/libnl/include#g' /root/vwifi/Makefile
+      sed -i 's#^NETLINK_LIBS.*#NETLINK_LIBS=-L/root/libnl/libs -lnl-genl-3 -lnl-3#g' /root/vwifi/Makefile
+
   * NETLINK_FLAGS = -I/root/libnl/include
   * NETLINK_LIBS = -L/root/libnl/libs -lnl-genl-3 -lnl-3
 
