@@ -8,7 +8,7 @@
 
 * Create the working folder **~/OpenWRT** 
 
-      mkdir -p ~/OpenWRT
+      mkdir ~/OpenWRT
       cd ~/OpenWRT
 
 ### Download the SDK of OpenWRT
@@ -61,7 +61,7 @@
 
 * Save necessary files in **~/OpenWRT/libnl**
 
-      mkdir -p ~/OpenWRT/libnl
+      mkdir ~/OpenWRT/libnl
       cp -R ~/OpenWRT/libnlsrc/include ~/OpenWRT/libnl
       cp -R ~/OpenWRT/libnlsrc/lib/.libs ~/OpenWRT/libnl/libs
 
