@@ -5,6 +5,7 @@
 * Install necessary packages for libnl
 
       sudo apt install bison flex
+      sudo apt install gcc make
 
 * Create the working folder **~/OpenWRT** 
 
@@ -15,17 +16,17 @@
 
 * The file is here : 
   * [https://downloads.openwrt.org/releases/](https://downloads.openwrt.org/releases/)
-  * [https://downloads.openwrt.org/releases/19.07.5/targets/x86/64/](https://downloads.openwrt.org/releases/19.07.5/targets/x86/64/)
-  * [https://downloads.openwrt.org/releases/19.07.5/targets/x86/64/openwrt-sdk-19.07.5-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz](https://downloads.openwrt.org/releases/19.07.5/targets/x86/64/openwrt-sdk-19.07.5-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz)
+  * [https://downloads.openwrt.org/releases/19.07.8/targets/x86/64/](https://downloads.openwrt.org/releases/19.07.8/targets/x86/64/)
+  * [https://downloads.openwrt.org/releases/19.07.8/targets/x86/64/openwrt-sdk-19.07.8-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz](https://downloads.openwrt.org/releases/19.07.8/targets/x86/64/openwrt-sdk-19.07.8-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz)
 
 * Download it
     
-      wget https://downloads.openwrt.org/releases/19.07.5/targets/x86/64/openwrt-sdk-19.07.5-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz
+      wget https://downloads.openwrt.org/releases/19.07.8/targets/x86/64/openwrt-sdk-19.07.8-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz
 
 * Uncompress and rename it to **~/OpenWRT/SDK**
 
-      tar xvf openwrt-sdk-19.07.5-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz
-      mv openwrt-sdk-19.07.5-x86-64_gcc-7.5.0_musl.Linux-x86_64 SDK
+      tar xvf openwrt-sdk-19.07.8-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz
+      mv openwrt-sdk-19.07.8-x86-64_gcc-7.5.0_musl.Linux-x86_64 SDK
 
 ### Download the code of libnl
 
@@ -100,7 +101,14 @@
   * NETLINK_FLAGS = -I/root/libnl/include
   * NETLINK_LIBS = -L/root/libnl/libs -lnl-genl-3 -lnl-3
 
-* `make`
+* If you will not build vsock for OpenWRT, you can disable it in vwifi-client :
+
+      sed -i 's$^#define ENABLE_VHOST$//#define ENABLE_VHOST$g' /root/vwifi/src/config.h
+
+* Build vwifi-client
+
+      make directories
+      make vwifi-client
 
 # Use vwifi on OpenWRT
 
