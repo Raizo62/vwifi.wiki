@@ -1,32 +1,59 @@
-# Build libnl for OpenWRT
+# Build vwifi for OpenWRT
 
-## On cross-compiler
+* source : [https://openwrt.org/docs/guide-developer/toolchain/crosscompile](https://openwrt.org/docs/guide-developer/toolchain/crosscompile)
+
+* On cross-compiler :
 
 * Install necessary packages for libnl
 
-      sudo apt install bison flex
-      sudo apt install gcc make
+      sudo apt install make bison flex
 
-* Create the working folder **~/OpenWRT** 
+* Create the working folder **${HOME}/OpenWRT** 
 
-      mkdir ~/OpenWRT
-      cd ~/OpenWRT
+      mkdir ${HOME}/OpenWRT
+      cd ${HOME}/OpenWRT
+
+## OpenWRT
 
 ### Download the SDK of OpenWRT
 
 * The file is here : 
   * [https://downloads.openwrt.org/releases/](https://downloads.openwrt.org/releases/)
-  * [https://downloads.openwrt.org/releases/19.07.8/targets/x86/64/](https://downloads.openwrt.org/releases/19.07.8/targets/x86/64/)
-  * [https://downloads.openwrt.org/releases/19.07.8/targets/x86/64/openwrt-sdk-19.07.8-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz](https://downloads.openwrt.org/releases/19.07.8/targets/x86/64/openwrt-sdk-19.07.8-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz)
+  * [https://downloads.openwrt.org/releases/22.03.2/targets/x86/64/](https://downloads.openwrt.org/releases/22.03.2/targets/x86/64/)
+  * [https://downloads.openwrt.org/releases/22.03.2/targets/x86/64/openwrt-sdk-22.03.2-x86-64_gcc-11.2.0_musl.Linux-x86_64.tar.xz](https://downloads.openwrt.org/releases/22.03.2/targets/x86/64/openwrt-sdk-22.03.2-x86-64_gcc-11.2.0_musl.Linux-x86_64.tar.xz)
 
 * Download it
     
-      wget https://downloads.openwrt.org/releases/19.07.8/targets/x86/64/openwrt-sdk-19.07.8-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz
+      wget https://downloads.openwrt.org/releases/22.03.2/targets/x86/64/openwrt-sdk-22.03.2-x86-64_gcc-11.2.0_musl.Linux-x86_64.tar.xz
 
-* Uncompress and rename it to **~/OpenWRT/SDK**
+* Uncompress and rename it to **${HOME}/OpenWRT/SDK**
 
-      tar xvf openwrt-sdk-19.07.8-x86-64_gcc-7.5.0_musl.Linux-x86_64.tar.xz
-      mv openwrt-sdk-19.07.8-x86-64_gcc-7.5.0_musl.Linux-x86_64 SDK
+      tar xvf openwrt-sdk-22.03.2-x86-64_gcc-11.2.0_musl.Linux-x86_64.tar.xz
+      mv openwrt-sdk-22.03.2-x86-64_gcc-11.2.0_musl.Linux-x86_64 SDK
+
+### Download the Toolchain of OpenWRT
+
+* The file is here : 
+  * [https://downloads.openwrt.org/releases/](https://downloads.openwrt.org/releases/)
+  * [https://downloads.openwrt.org/releases/22.03.2/targets/x86/64/](https://downloads.openwrt.org/releases/22.03.2/targets/x86/64/)
+  * [https://downloads.openwrt.org/releases/22.03.2/targets/x86/64/openwrt-toolchain-22.03.2-x86-64_gcc-11.2.0_musl.Linux-x86_64.tar.xz](https://downloads.openwrt.org/releases/22.03.2/targets/x86/64/openwrt-toolchain-22.03.2-x86-64_gcc-11.2.0_musl.Linux-x86_64.tar.xz)
+
+* Download it
+
+      wget https://downloads.openwrt.org/releases/22.03.2/targets/x86/64/openwrt-toolchain-22.03.2-x86-64_gcc-11.2.0_musl.Linux-x86_64.tar.xz
+
+* Uncompress and rename it to **${HOME}/OpenWRT/TOOLCHAIN**
+
+      tar xvf openwrt-toolchain-22.03.2-x86-64_gcc-11.2.0_musl.Linux-x86_64.tar.xz
+      mv openwrt-toolchain-22.03.2-x86-64_gcc-11.2.0_musl.Linux-x86_64 TOOLCHAIN
+
+* Update PATH
+
+      PATH=$PATH:"${HOME}/OpenWRT/TOOLCHAIN/toolchain-x86_64_gcc-11.2.0_musl/bin"
+
+      export STAGING_DIR="/tmp"
+
+## LibNL
 
 ### Download the code of libnl
 
@@ -34,91 +61,80 @@
 
 * Download it
 
-      wget https://github.com/thom311/libnl/releases/download/libnl3_5_0/libnl-3.5.0.tar.gz
+      wget https://github.com/thom311/libnl/releases/download/libnl3_7_0/libnl-3.7.0.tar.gz
 
-* Uncompress and rename it to **~/OpenWRT/libnlsrc**
+* Uncompress and rename it to **${HOME}/OpenWRT/libnlsrc**
 
-      tar xvf libnl-3.5.0.tar.gz
-      mv libnl-3.5.0 libnlsrc
+      tar xvf libnl-3.7.0.tar.gz
+      mv libnl-3.7.0 libnlsrc
 
 ### Compilation of libnl for OpenWRT
 
-* Go to the folder **~/OpenWRT/libnlsrc**
+* Go to the folder **${HOME}/OpenWRT/libnlsrc**
 
-      cd ~/OpenWRT/libnlsrc
-
-* Update PATH
-
-      PATH=$PATH:"~/OpenWRT/SDK/staging_dir/toolchain-x86_64_gcc-7.5.0_musl/x86_64-openwrt-linux-musl/bin"
-      export PATH
-
-      STAGING_DIR="~/OpenWRT/SDK/staging_dir/toolchain-x86_64_gcc-7.5.0_musl/x86_64-openwrt-linux-musl/"
-      export STAGING_DIR
+      cd ${HOME}/OpenWRT/libnlsrc
 
 * Build
 
       ./configure --build=x86_64-unknown-linux-gnu  --host=x86_64-openwrt-linux-musl LDFLAGS="-static"
       make
 
-* Save necessary files in **~/OpenWRT/libnl**
+* Link necessary files in **${HOME}/OpenWRT/LIBNL**
 
-      mkdir ~/OpenWRT/libnl
-      cp -R ~/OpenWRT/libnlsrc/include ~/OpenWRT/libnl
-      cp -R ~/OpenWRT/libnlsrc/lib/.libs ~/OpenWRT/libnl/libs
+      mkdir ${HOME}/OpenWRT/LIBNL
+      ln -s ${HOME}/OpenWRT/libnlsrc/include ${HOME}/OpenWRT/LIBNL/include
+      ln -s ${HOME}/OpenWRT/libnlsrc/lib/.libs ${HOME}/OpenWRT/LIBNL/libs
 
-# Build vwifi for OpenWRT
+## VWifi
 
-## On OpenWRT
+### Download the code of vwifi
 
-### Necessary files
+* Download it
 
-* Get the folder **~/OpenWRT/libnl** from the cross-compiler and save it in **/root/libnl** of OpenWRT
+      cd ${HOME}/OpenWRT/
+      wget https://github.com/Raizo62/vwifi/archive/refs/heads/master.zip
 
-* Get the sources of vwifi and save it in **/root/vwifi** of OpenWRT
+* Uncompress and rename it to **${HOME}/OpenWRT/vwifi**
 
-### Necessary to build
+      unzip master.zip
+      mv vwifi-master vwifi
 
-* Packages required to compile vwifi
+* Edit the file "Makefile" to update the values of NETLINK_FLAGS and NETLINK_LIBS
 
-      opkg update
-      opkg install gcc make
+      sed -i 's#^NETLINK_FLAGS.*#NETLINK_FLAGS=-I${HOME}/OpenWRT/LIBNL/include#g' ${HOME}/OpenWRT/vwifi/Makefile
+      sed -i 's#^NETLINK_LIBS.*#NETLINK_LIBS=-L${HOME}/OpenWRT/LIBNL/libs -lnl-genl-3 -lnl-3#g' ${HOME}/OpenWRT/vwifi/Makefile
 
-* For libpthread
+  * NETLINK_FLAGS = -I${HOME}/OpenWRT/LIBNL/include
+  * NETLINK_LIBS = -L${HOME}/OpenWRT/LIBNL/libs -lnl-genl-3 -lnl-3
 
-      ar -rc /usr/lib/libpthread.a
+* If you will not build vsock for OpenWRT, you can disable it in vwifi :
 
-### Build
+      sed -i 's$^#define ENABLE_VHOST$//#define ENABLE_VHOST$g' ${HOME}/OpenWRT/vwifi/src/config.h
 
-* Go to the folder of vwifi : **/root/vwifi**
+* Apply an ugly patch for the call of "struct msghdr msg" in the file src/cmonwirelessdevice.cc
 
-      cd /root/vwifi
-
-* Edit the file "Makefile" to modify the values of NETLINK_FLAGS and NETLINK_LIBS
-
-      sed -i 's#^NETLINK_FLAGS.*#NETLINK_FLAGS=-I/root/libnl/include#g' /root/vwifi/Makefile
-      sed -i 's#^NETLINK_LIBS.*#NETLINK_LIBS=-L/root/libnl/libs -lnl-genl-3 -lnl-3#g' /root/vwifi/Makefile
-
-  * NETLINK_FLAGS = -I/root/libnl/include
-  * NETLINK_LIBS = -L/root/libnl/libs -lnl-genl-3 -lnl-3
-
-* If you will not build vsock for OpenWRT, you can disable it in vwifi-client :
-
-      sed -i 's$^#define ENABLE_VHOST$//#define ENABLE_VHOST$g' /root/vwifi/src/config.h
+      sed -i 's$1, NULL, 0,$1, 0, 0,$' ${HOME}/OpenWRT/vwifi/src/cmonwirelessdevice.cc
 
 * Build vwifi-client
 
+      cd vwifi
       make directories
-      make vwifi-client
+      make vwifi-client CXX=x86_64-openwrt-linux-musl-g++ LD=x86_64-openwrt-linux-musl-ld
 
-# Use vwifi on OpenWRT
+* Copy vwifi-client on OpenWRT, in the folder /usr/sbin/
+
+      scp vwifi-client root@192.168.1.1:/usr/sbin/
+
+# On OpenWRT
 
 ## Prerequisites
 
 * Package required to use : mac80211-hwsim
 
+      opkg update
       opkg install kmod-mac80211-hwsim
 
-* Package required if vwifi has been compiled on other OpenWRT
+* Package required because vwifi has been compiled on other OpenWRT
 
       opkg install libstdcpp6
 
@@ -127,10 +143,6 @@
 * `vwifi-client 172.16.0.1`  with 172.16.0.1 the IP of vwifi-server
 
 ## Run like a service
-
-* Copy vwifi-client into /usr/sbin
-
-      cp vwifi-client /usr/sbin/
 
 * Create the service file : /etc/init.d/vwifi-client
 
@@ -141,6 +153,8 @@
 
       start() {        
               echo start vwifi-client
+              ip link set wlan0 addr 74:f8:f6:00:66:61
+              ip link set wlan1 addr 74:f8:f6:00:66:62
               vwifi-client 172.16.0.1 &> /dev/null &
       }                 
 
@@ -168,5 +182,4 @@
 * Don't forget to install "wpa-supplicant" and "hostapd"
 
       opkg install hostapd
-    
       opkg install wpa-supplicant
