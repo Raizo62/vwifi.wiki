@@ -183,3 +183,5 @@
 
       opkg install hostapd
       opkg install wpa-supplicant
+
+* 2022/12/22 : In the configuration of the Wifi, in the "Operating frequency", don't keep the default Mode "AX" (the module mac80211-hwsim seems to not like it)
