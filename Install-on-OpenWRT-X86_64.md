@@ -92,12 +92,12 @@
 * Download it
 
       cd ${HOME}/OpenWRT/
-      wget https://github.com/Raizo62/vwifi/archive/refs/heads/master.zip
+      wget https://github.com/Raizo62/vwifi/archive/refs/tags/v5.6.zip
 
 * Uncompress and rename it to **${HOME}/OpenWRT/vwifi**
 
-      unzip master.zip
-      mv vwifi-master vwifi
+      unzip v5.6.zip
+      mv vwifi-5.6 vwifi
 
 * Edit the file "Makefile" to update the values of NETLINK_FLAGS and NETLINK_LIBS
 
