@@ -6,7 +6,7 @@
 
 * Install necessary packages for libnl :
 
-      sudo apt install make bison flex
+      sudo apt install --yes make bison flex
 
 * Create the working folder **${HOME}/OpenWRT** :
 
@@ -19,32 +19,32 @@
 
 * The file is here : 
   * [https://downloads.openwrt.org/releases/](https://downloads.openwrt.org/releases/)
-  * [https://downloads.openwrt.org/releases/22.03.5/targets/x86/64/](https://downloads.openwrt.org/releases/22.03.5/targets/x86/64/)
-  * [https://downloads.openwrt.org/releases/22.03.5/targets/x86/64/openwrt-sdk-22.03.5-x86-64_gcc-11.2.0_musl.Linux-x86_64.tar.xz](https://downloads.openwrt.org/releases/22.03.5/targets/x86/64/openwrt-sdk-22.03.5-x86-64_gcc-11.2.0_musl.Linux-x86_64.tar.xz)
+  * [https://downloads.openwrt.org/releases/23.05.4/targets/x86/64/](https://downloads.openwrt.org/releases/23.05.4/targets/x86/64/)
+  * [https://downloads.openwrt.org/releases/23.05.4/targets/x86/64/openwrt-sdk-23.05.4-x86-64_gcc-12.3.0_musl.Linux-x86_64.tar.xz](https://downloads.openwrt.org/releases/23.05.4/targets/x86/64/openwrt-sdk-23.05.4-x86-64_gcc-12.3.0_musl.Linux-x86_64.tar.xz)
 
 * Download it :
     
-      wget https://downloads.openwrt.org/releases/22.03.5/targets/x86/64/openwrt-sdk-22.03.5-x86-64_gcc-11.2.0_musl.Linux-x86_64.tar.xz
+      wget https://downloads.openwrt.org/releases/23.05.4/targets/x86/64/openwrt-sdk-23.05.4-x86-64_gcc-12.3.0_musl.Linux-x86_64.tar.xz
 
 * Uncompress and rename it to **${HOME}/OpenWRT/SDK** :
 
-      tar xvf openwrt-sdk-22.03.5-x86-64_gcc-11.2.0_musl.Linux-x86_64.tar.xz
-      mv openwrt-sdk-22.03.5-x86-64_gcc-11.2.0_musl.Linux-x86_64 SDK
+      tar xvf openwrt-sdk-23.05.4-x86-64_gcc-12.3.0_musl.Linux-x86_64.tar.xz
+      mv openwrt-sdk-23.05.4-x86-64_gcc-12.3.0_musl.Linux-x86_64 SDK
 
 ### Download the Toolchain of OpenWRT
 
 * Download it :
 
-      wget https://downloads.openwrt.org/releases/22.03.5/targets/x86/64/openwrt-toolchain-22.03.5-x86-64_gcc-11.2.0_musl.Linux-x86_64.tar.xz
+      wget https://downloads.openwrt.org/releases/23.05.4/targets/x86/64/openwrt-toolchain-23.05.4-x86-64_gcc-12.3.0_musl.Linux-x86_64.tar.xz
 
 * Uncompress and rename it to **${HOME}/OpenWRT/TOOLCHAIN** :
 
-      tar xvf openwrt-toolchain-22.03.5-x86-64_gcc-11.2.0_musl.Linux-x86_64.tar.xz
-      mv openwrt-toolchain-22.03.5-x86-64_gcc-11.2.0_musl.Linux-x86_64 TOOLCHAIN
+      tar xvf openwrt-toolchain-23.05.4-x86-64_gcc-12.3.0_musl.Linux-x86_64.tar.xz
+      mv openwrt-toolchain-23.05.4-x86-64_gcc-12.3.0_musl.Linux-x86_64 TOOLCHAIN
 
 * Update PATH :
 
-      PATH=$PATH:"${HOME}/OpenWRT/TOOLCHAIN/toolchain-x86_64_gcc-11.2.0_musl/bin"
+      PATH=$PATH:"${HOME}/OpenWRT/TOOLCHAIN/toolchain-x86_64_gcc-12.3.0_musl/bin"
 
       export STAGING_DIR="/tmp"
 
@@ -56,12 +56,12 @@
 
 * Download it :
 
-      wget https://github.com/thom311/libnl/releases/download/libnl3_8_0/libnl-3.8.0.tar.gz
+      wget https://github.com/thom311/libnl/releases/download/libnl3_10_0/libnl-3.10.0.tar.gz
 
 * Uncompress and rename it to **${HOME}/OpenWRT/libnlsrc** :
 
-      tar xvf libnl-3.8.0.tar.gz
-      mv libnl-3.8.0 libnlsrc
+      tar xvf libnl-3.10.0.tar.gz
+      mv libnl-3.10.0 libnlsrc
 
 ### Compilation of libnl for OpenWRT
 
