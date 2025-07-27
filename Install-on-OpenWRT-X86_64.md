@@ -8,6 +8,10 @@
 
       sudo apt install --yes make bison flex
 
+* Install necessary packages for vwifi :
+
+      sudo apt install --yes cmake pkg-config
+
 * Create the working folder **${HOME}/OpenWRT** :
 
       mkdir ${HOME}/OpenWRT
@@ -71,14 +75,15 @@
 
 * Build :
 
-      ./configure --build=x86_64-unknown-linux-gnu  --host=x86_64-openwrt-linux-musl LDFLAGS="-static"
+      ./configure --prefix=${HOME}/OpenWRT/LIBNL --build=x86_64-unknown-linux-gnu  --host=x86_64-openwrt-linux-musl LDFLAGS="-static"
       make
 
 * Link necessary files in **${HOME}/OpenWRT/LIBNL** :
 
       mkdir ${HOME}/OpenWRT/LIBNL
+      ln -s ${HOME}/OpenWRT/libnlsrc/lib/.libs ${HOME}/OpenWRT/LIBNL/lib
       ln -s ${HOME}/OpenWRT/libnlsrc/include ${HOME}/OpenWRT/LIBNL/include
-      ln -s ${HOME}/OpenWRT/libnlsrc/lib/.libs ${HOME}/OpenWRT/LIBNL/libs
+	  ln -s ${HOME}/OpenWRT/LIBNL/lib ${HOME}/OpenWRT/LIBNL/include/libnl3
 
 ## VWifi
 
@@ -95,26 +100,26 @@
       mv vwifi-master vwifi
       cd vwifi
 
-* Edit the file "Makefile" to update the values of NETLINK_FLAGS and NETLINK_LIBS :
+* Apply an ugly patch to the call of "struct msghdr msg" in the file src/cmonwirelessdevice.cc :
 
-      sed -i 's#^NETLINK_FLAGS.*#NETLINK_FLAGS=-I${HOME}/OpenWRT/LIBNL/include#g' ${HOME}/OpenWRT/vwifi/Makefile
-      sed -i 's#^NETLINK_LIBS.*#NETLINK_LIBS=-L${HOME}/OpenWRT/LIBNL/libs -lnl-genl-3 -lnl-3#g' ${HOME}/OpenWRT/vwifi/Makefile
-
-  * NETLINK_FLAGS = -I${HOME}/OpenWRT/LIBNL/include
-  * NETLINK_LIBS = -L${HOME}/OpenWRT/LIBNL/libs -lnl-genl-3 -lnl-3
+      sed -i 's$1, NULL, 0,$1, 0, 0, 0, 0,$' ${HOME}/OpenWRT/vwifi/src/cmonwirelessdevice.cc
 
 * If you will not build vsock for OpenWRT, you can disable it in vwifi :
 
       sed -i 's$^#define ENABLE_VHOST$//#define ENABLE_VHOST$g' ${HOME}/OpenWRT/vwifi/src/config.h
 
-* Apply an ugly patch to the call of "struct msghdr msg" in the file src/cmonwirelessdevice.cc :
-
-      sed -i 's$1, NULL, 0,$1, 0, 0, 0, 0,$' ${HOME}/OpenWRT/vwifi/src/cmonwirelessdevice.cc
-
 * Build vwifi-client :
 
-      make directories
-      make vwifi-client CXX=x86_64-openwrt-linux-musl-g++ LD=x86_64-openwrt-linux-musl-ld
+      mkdir build
+      cd build
+
+      export PKG_CONFIG_PATH=${HOME}/OpenWRT/libnlsrc
+      cmake .. \
+            -DCMAKE_CXX_COMPILER=x86_64-openwrt-linux-musl-g++ \
+            -DCMAKE_EXE_LINKER_FLAGS="-L${HOME}/OpenWRT/LIBNL/lib -lnl-genl-3 -lnl-3" \
+            -DCMAKE_CXX_FLAGS="-I${HOME}/OpenWRT/LIBNL/include"
+
+      make
 
 * Copy vwifi-client on OpenWRT, in the folder /usr/sbin/ :
 
