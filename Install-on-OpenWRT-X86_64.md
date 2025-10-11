@@ -2,7 +2,11 @@
 
 # Build vwifi for OpenWRT
 
-* On cross-compiler
+* On the cross-compiler
+
+* Install additional packages that may be required :
+
+      sudo apt install --yes zstd unzip
 
 * Install necessary packages for libnl :
 
@@ -23,28 +27,28 @@
 
 * The file is here : 
   * [https://downloads.openwrt.org/releases/](https://downloads.openwrt.org/releases/)
-  * [https://downloads.openwrt.org/releases/24.10.2/targets/x86/64/](https://downloads.openwrt.org/releases/24.10.2/targets/x86/64/)
-  * [https://downloads.openwrt.org/releases/24.10.2/targets/x86/64/openwrt-sdk-24.10.2-x86-64_gcc-13.3.0_musl.Linux-x86_64.tar.zst](https://downloads.openwrt.org/releases/24.10.2/targets/x86/64/openwrt-sdk-24.10.2-x86-64_gcc-13.3.0_musl.Linux-x86_64.tar.zst)
+  * [https://downloads.openwrt.org/releases/24.10.3/targets/x86/64/](https://downloads.openwrt.org/releases/24.10.3/targets/x86/64/)
+  * [https://downloads.openwrt.org/releases/24.10.3/targets/x86/64/openwrt-sdk-24.10.3-x86-64_gcc-13.3.0_musl.Linux-x86_64.tar.zst](https://downloads.openwrt.org/releases/24.10.3/targets/x86/64/openwrt-sdk-24.10.3-x86-64_gcc-13.3.0_musl.Linux-x86_64.tar.zst)
 
 * Download it :
     
-      wget https://downloads.openwrt.org/releases/24.10.2/targets/x86/64/openwrt-sdk-24.10.2-x86-64_gcc-13.3.0_musl.Linux-x86_64.tar.zst
+      wget https://downloads.openwrt.org/releases/24.10.3/targets/x86/64/openwrt-sdk-24.10.3-x86-64_gcc-13.3.0_musl.Linux-x86_64.tar.zst
 
 * Uncompress (need zstd) and rename it to **${HOME}/OpenWRT/SDK** :
 
-      tar --zstd -xf openwrt-sdk-24.10.2-x86-64_gcc-13.3.0_musl.Linux-x86_64.tar.zst
-      mv openwrt-sdk-24.10.2-x86-64_gcc-13.3.0_musl.Linux-x86_64 SDK
+      tar --zstd -xf openwrt-sdk-24.10.3-x86-64_gcc-13.3.0_musl.Linux-x86_64.tar.zst
+      mv openwrt-sdk-24.10.3-x86-64_gcc-13.3.0_musl.Linux-x86_64 SDK
 
 ### Download the Toolchain of OpenWRT
 
 * Download it :
 
-      wget https://downloads.openwrt.org/releases/24.10.2/targets/x86/64/openwrt-toolchain-24.10.2-x86-64_gcc-13.3.0_musl.Linux-x86_64.tar.zst
+      wget https://downloads.openwrt.org/releases/24.10.3/targets/x86/64/openwrt-toolchain-24.10.3-x86-64_gcc-13.3.0_musl.Linux-x86_64.tar.zst
 
 * Uncompress and rename it to **${HOME}/OpenWRT/TOOLCHAIN** :
 
-      tar --zstd -xf openwrt-toolchain-24.10.2-x86-64_gcc-13.3.0_musl.Linux-x86_64.tar.zst
-      mv openwrt-toolchain-24.10.2-x86-64_gcc-13.3.0_musl.Linux-x86_64 TOOLCHAIN
+      tar --zstd -xf openwrt-toolchain-24.10.3-x86-64_gcc-13.3.0_musl.Linux-x86_64.tar.zst
+      mv openwrt-toolchain-24.10.3-x86-64_gcc-13.3.0_musl.Linux-x86_64 TOOLCHAIN
 
 * Update PATH :
 
@@ -104,20 +108,21 @@
 
       sed -i 's$1, NULL, 0,$1, 0, 0, 0, 0,$' ${HOME}/OpenWRT/vwifi/src/cmonwirelessdevice.cc
 
-* If you will not build vsock for OpenWRT, you can disable it in vwifi :
-
-      sed -i 's$^#define ENABLE_VHOST$//#define ENABLE_VHOST$g' ${HOME}/OpenWRT/vwifi/src/config.h
-
 * Build vwifi-client :
 
-      mkdir build
-      cd build
+      mkdir build && cd build
 
       export PKG_CONFIG_PATH=${HOME}/OpenWRT/libnlsrc
       cmake .. \
             -DCMAKE_CXX_COMPILER=x86_64-openwrt-linux-musl-g++ \
             -DCMAKE_EXE_LINKER_FLAGS="-L${HOME}/OpenWRT/LIBNL/lib -lnl-genl-3 -lnl-3" \
             -DCMAKE_CXX_FLAGS="-I${HOME}/OpenWRT/LIBNL/include"
+
+* If you will not build vsock for OpenWRT, you can disable it in vwifi :
+
+      cmake .. -DENABLE_VHOST=OFF
+
+* Build :
 
       make
 
