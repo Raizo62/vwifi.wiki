@@ -27,32 +27,32 @@
 
 * The file is here : 
   * [https://downloads.openwrt.org/releases/](https://downloads.openwrt.org/releases/)
-  * [https://downloads.openwrt.org/releases/24.10.3/targets/x86/64/](https://downloads.openwrt.org/releases/24.10.3/targets/x86/64/)
-  * [https://downloads.openwrt.org/releases/24.10.3/targets/x86/64/openwrt-sdk-24.10.3-x86-64_gcc-13.3.0_musl.Linux-x86_64.tar.zst](https://downloads.openwrt.org/releases/24.10.3/targets/x86/64/openwrt-sdk-24.10.3-x86-64_gcc-13.3.0_musl.Linux-x86_64.tar.zst)
+  * [https://downloads.openwrt.org/releases/25.12.2/targets/x86/64/](https://downloads.openwrt.org/releases/25.12.2/targets/x86/64/)
+  * [https://downloads.openwrt.org/releases/25.12.2/targets/x86/64/openwrt-sdk-25.12.2-x86-64_gcc-14.3.0_musl.Linux-x86_64.tar.zst](https://downloads.openwrt.org/releases/25.12.2/targets/x86/64/openwrt-sdk-25.12.2-x86-64_gcc-14.3.0_musl.Linux-x86_64.tar.zst)
 
 * Download it :
     
-      wget https://downloads.openwrt.org/releases/24.10.3/targets/x86/64/openwrt-sdk-24.10.3-x86-64_gcc-13.3.0_musl.Linux-x86_64.tar.zst
+      wget https://downloads.openwrt.org/releases/25.12.2/targets/x86/64/openwrt-sdk-25.12.2-x86-64_gcc-14.3.0_musl.Linux-x86_64.tar.zst
 
 * Uncompress (need zstd) and rename it to **${HOME}/OpenWRT/SDK** :
 
-      tar --zstd -xf openwrt-sdk-24.10.3-x86-64_gcc-13.3.0_musl.Linux-x86_64.tar.zst
-      mv openwrt-sdk-24.10.3-x86-64_gcc-13.3.0_musl.Linux-x86_64 SDK
+      tar --zstd -xf openwrt-sdk-25.12.2-x86-64_gcc-14.3.0_musl.Linux-x86_64.tar.zst
+      mv openwrt-sdk-25.12.2-x86-64_gcc-14.3.0_musl.Linux-x86_64 SDK
 
 ### Download the Toolchain of OpenWRT
 
 * Download it :
 
-      wget https://downloads.openwrt.org/releases/24.10.3/targets/x86/64/openwrt-toolchain-24.10.3-x86-64_gcc-13.3.0_musl.Linux-x86_64.tar.zst
+      wget https://downloads.openwrt.org/releases/25.12.2/targets/x86/64/openwrt-toolchain-25.12.2-x86-64_gcc-14.3.0_musl.Linux-x86_64.tar.zst
 
 * Uncompress and rename it to **${HOME}/OpenWRT/TOOLCHAIN** :
 
-      tar --zstd -xf openwrt-toolchain-24.10.3-x86-64_gcc-13.3.0_musl.Linux-x86_64.tar.zst
-      mv openwrt-toolchain-24.10.3-x86-64_gcc-13.3.0_musl.Linux-x86_64 TOOLCHAIN
+      tar --zstd -xf openwrt-toolchain-25.12.2-x86-64_gcc-14.3.0_musl.Linux-x86_64.tar.zst
+      mv openwrt-toolchain-25.12.2-x86-64_gcc-14.3.0_musl.Linux-x86_64 TOOLCHAIN
 
 * Update PATH :
 
-      PATH=$PATH:"${HOME}/OpenWRT/TOOLCHAIN/toolchain-x86_64_gcc-13.3.0_musl/bin"
+      PATH=$PATH:"${HOME}/OpenWRT/TOOLCHAIN/toolchain-x86_64_gcc-14.3.0_musl/bin"
 
       export STAGING_DIR="/tmp"
 
@@ -64,12 +64,12 @@
 
 * Download it :
 
-      wget https://github.com/thom311/libnl/releases/download/libnl3_11_0/libnl-3.11.0.tar.gz
+      wget https://github.com/thom311/libnl/releases/download/libnl3_12_0/libnl-3.12.0.tar.gz
 
 * Uncompress and rename it to **${HOME}/OpenWRT/libnlsrc** :
 
-      tar xf libnl-3.11.0.tar.gz
-      mv libnl-3.11.0 libnlsrc
+      tar xf libnl-3.12.0.tar.gz
+      mv libnl-3.12.0 libnlsrc
 
 ### Compilation of libnl for OpenWRT
 
@@ -87,7 +87,7 @@
       mkdir ${HOME}/OpenWRT/LIBNL
       ln -s ${HOME}/OpenWRT/libnlsrc/lib/.libs ${HOME}/OpenWRT/LIBNL/lib
       ln -s ${HOME}/OpenWRT/libnlsrc/include ${HOME}/OpenWRT/LIBNL/include
-	  ln -s ${HOME}/OpenWRT/LIBNL/lib ${HOME}/OpenWRT/LIBNL/include/libnl3
+      ln -s ${HOME}/OpenWRT/LIBNL/lib ${HOME}/OpenWRT/LIBNL/include/libnl3
 
 ## VWifi
 
@@ -138,8 +138,8 @@
 
 * Install le package kmod-mac80211-hwsim :
 
-      opkg update
-      opkg install kmod-mac80211-hwsim
+      apk update
+      apk add kmod-mac80211-hwsim
 
 * Unload it and set the default number of radios to 0 :
 
@@ -165,8 +165,8 @@
 
 * Package required because vwifi is C++ :
 
-      opkg update
-	  opkg install libstdcpp6
+      apk update
+      apk add libstdcpp6
 
 ## Run with command line
 
@@ -215,5 +215,5 @@
 
 * Don't forget to install "wpa-supplicant" and "hostapd" :
 
-      opkg install hostapd
-      opkg install wpa-supplicant
+      apk add hostapd
+      apk add wpa-supplicant
