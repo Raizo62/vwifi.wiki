@@ -104,10 +104,6 @@
       mv vwifi-master vwifi
       cd vwifi
 
-* Apply an ugly patch to the call of "struct msghdr msg" in the file src/cmonwirelessdevice.cc :
-
-      sed -i 's$1, NULL, 0,$1, 0, 0, 0, 0,$' ${HOME}/OpenWRT/vwifi/src/cmonwirelessdevice.cc
-
 * Build vwifi-client :
 
       mkdir build && cd build
